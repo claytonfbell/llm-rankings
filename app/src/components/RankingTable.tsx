@@ -21,7 +21,7 @@ import {
   type SortState,
 } from '../lib/rankings'
 import { ModalityIcons } from './ModalityIcons'
-import { RetentionChip } from './RetentionChip'
+import { RetentionChip, TeeChip } from './RetentionChip'
 
 interface RankingTableProps {
   models: RankedModel[]
@@ -105,7 +105,10 @@ export function RankingTable({ models, sort, onSort, bestId }: RankingTableProps
                 </Stack>
               </TableCell>
               <TableCell>
-                <RetentionChip zdr={model.zdr} />
+                <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
+                  <RetentionChip zdr={model.zdr} />
+                  {model.id.endsWith(':tee') && <TeeChip />}
+                </Stack>
               </TableCell>
               <TableCell align="right">{formatPrice(model.inputPerM)}</TableCell>
               <TableCell align="right">{formatPrice(model.outputPerM)}</TableCell>

@@ -37,7 +37,7 @@ export interface SortState {
 }
 
 export function displayName(name: string): string {
-  return name.replace(/^[^:]+:\s*/, '')
+  return name.replace(/^[^:]+:\s*/, '').replace(/\s*\(TEE\)$/, '').trim()
 }
 
 export const defaultDirection: Record<SortKey, SortDirection> = {

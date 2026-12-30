@@ -2,6 +2,14 @@ import { Chip, Tooltip } from '@mui/material'
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUser'
 import ShieldOutlinedIcon from '@mui/icons-material/ShieldOutlined'
 
+export function TeeChip() {
+  return (
+    <Tooltip title="Runs in a trusted execution environment on the provider's hardware. Priced separately from the base model" arrow>
+      <Chip size="small" color="info" variant="outlined" label="TEE" />
+    </Tooltip>
+  )
+}
+
 export function RetentionChip({ zdr }: { zdr: boolean }) {
   if (zdr) {
     return (
