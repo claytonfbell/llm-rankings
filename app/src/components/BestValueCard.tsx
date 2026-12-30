@@ -1,5 +1,6 @@
 import { Card, Chip, Stack, Typography } from '@mui/material'
 import { formatPrice, type RankedModel } from '../lib/rankings'
+import { RetentionChip } from './RetentionChip'
 
 export function BestValueCard({ model }: { model: RankedModel }) {
   return (
@@ -20,9 +21,12 @@ export function BestValueCard({ model }: { model: RankedModel }) {
             Highest strength per dollar among models at or above median strength
           </Typography>
         </Stack>
-        <Typography variant="h2" sx={{ fontSize: '1.5rem' }}>
-          {model.name}
-        </Typography>
+        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+          <Typography variant="h2" sx={{ fontSize: '1.5rem' }}>
+            {model.name}
+          </Typography>
+          <RetentionChip zdr={model.zdr} />
+        </Stack>
         <Typography variant="body2" color="text.secondary">
           Strength <strong>{model.strength}</strong> · Blended {formatPrice(model.blendedPerM)} per million tokens
           (input {formatPrice(model.inputPerM)}, output {formatPrice(model.outputPerM)})

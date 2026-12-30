@@ -13,6 +13,7 @@ export interface RankedModel {
   inputModalities: string[]
   outputModalities: string[]
   contextLength: number
+  zdr: boolean
 }
 
 export interface RankingsSnapshot {

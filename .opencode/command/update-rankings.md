@@ -35,6 +35,7 @@ For each model:
 - `inputModalities`: `architecture.input_modalities`
 - `outputModalities`: `architecture.output_modalities`
 - `contextLength`: `context_length`
+- `zdr`: `true` if the model's `canonical_slug` or `id` appears in `GET /models?zdr=true` (a model with at least one zero-data-retention endpoint), otherwise `false`. Fetch that list once, then check membership.
 
 ## 4. Write the snapshot
 
@@ -46,7 +47,8 @@ Overwrite `data/rankings.json` with this shape. Keep the top-level keys and fiel
   "source": {
     "rankings": "OpenRouter GET /datasets/rankings-daily (period=week, modality=text)",
     "models": "OpenRouter GET /models",
-    "strength": "Artificial Analysis Intelligence Index (via OpenRouter /models benchmarks)"
+    "strength": "Artificial Analysis Intelligence Index (via OpenRouter /models benchmarks)",
+    "zdr": "OpenRouter GET /models?zdr=true (model has at least one zero-data-retention endpoint)"
   },
   "period": { "type": "week", "date": "<latest date>" },
   "blendRatio": { "input": 3, "output": 1 },

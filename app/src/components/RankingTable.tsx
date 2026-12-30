@@ -20,6 +20,7 @@ import {
   type SortState,
 } from '../lib/rankings'
 import { ModalityIcons } from './ModalityIcons'
+import { RetentionChip } from './RetentionChip'
 
 interface RankingTableProps {
   models: RankedModel[]
@@ -47,6 +48,7 @@ export function RankingTable({ models, sort, onSort }: RankingTableProps) {
             <TableCell width={80}>Leaderboard</TableCell>
             <TableCell>Model</TableCell>
             <TableCell>Modalities</TableCell>
+            <TableCell>Retention</TableCell>
             <TableCell align="right">Input $/M</TableCell>
             <TableCell align="right">Output $/M</TableCell>
             <TableCell align="right" sortDirection={sort.key === 'cost' ? sort.dir : false}>
@@ -85,6 +87,9 @@ export function RankingTable({ models, sort, onSort }: RankingTableProps) {
                     <Chip size="small" variant="outlined" label={`→ ${model.outputModalities.join(', ')}`} />
                   )}
                 </Stack>
+              </TableCell>
+              <TableCell>
+                <RetentionChip zdr={model.zdr} />
               </TableCell>
               <TableCell align="right">{formatPrice(model.inputPerM)}</TableCell>
               <TableCell align="right">{formatPrice(model.outputPerM)}</TableCell>

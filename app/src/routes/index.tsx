@@ -89,7 +89,8 @@ function RankingsPage() {
 
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 2 }}>
           Leaderboard # is the rank on OpenRouter's weekly text leaderboard. Strength is the Artificial Analysis
-          Intelligence Index; n/a means no score is available. Sources: OpenRouter, Artificial Analysis.
+          Intelligence Index; n/a means no score is available. ZDR means at least one endpoint offers zero data
+          retention. Sources: OpenRouter, Artificial Analysis.
         </Typography>
       </Container>
     </Box>
