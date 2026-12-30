@@ -11,17 +11,16 @@ export const Route = createRootRoute({
       { title: 'LLM Model Rankings' },
     ],
   }),
+  shellComponent: RootDocument,
   component: RootComponent,
 })
 
 function RootComponent() {
   return (
-    <RootDocument>
-      <ThemeProvider theme={theme}>
-        <CssBaseline />
-        <Outlet />
-      </ThemeProvider>
-    </RootDocument>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <Outlet />
+    </ThemeProvider>
   )
 }
 

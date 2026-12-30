@@ -5,6 +5,7 @@ import viteReact from '@vitejs/plugin-react'
 export default defineConfig({
   server: {
     port: 3000,
+    open: true,
     fs: {
       allow: ['..'],
     },
