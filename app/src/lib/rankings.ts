@@ -10,6 +10,7 @@ export interface RankedModel {
   outputPerM: number | null
   blendedPerM: number | null
   strength: number | null
+  strengthEffort: string | null
   inputModalities: string[]
   outputModalities: string[]
   contextLength: number
@@ -19,6 +20,7 @@ export interface RankedModel {
 export interface RankingsSnapshot {
   generatedAt: string
   source: Record<string, string>
+  strengthVersion: string
   period: { type: string; date: string }
   blendRatio: { input: number; output: number }
   models: RankedModel[]
@@ -32,6 +34,10 @@ export type SortDirection = 'asc' | 'desc'
 export interface SortState {
   key: SortKey
   dir: SortDirection
+}
+
+export function displayName(name: string): string {
+  return name.replace(/^[^:]+:\s*/, '')
 }
 
 export const defaultDirection: Record<SortKey, SortDirection> = {
@@ -79,8 +85,4 @@ const priceFormat = new Intl.NumberFormat('en-US', {
 
 export function formatPrice(value: number | null): string {
   return value == null ? 'n/a' : priceFormat.format(value)
-}
-
-export function formatTokens(value: number): string {
-  return new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(value)
 }

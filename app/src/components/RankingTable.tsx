@@ -9,12 +9,13 @@ import {
   TableHead,
   TableRow,
   TableSortLabel,
+  Tooltip,
   Typography,
 } from '@mui/material'
 import {
   defaultDirection,
+  displayName,
   formatPrice,
-  formatTokens,
   type RankedModel,
   type SortKey,
   type SortState,
@@ -26,9 +27,10 @@ interface RankingTableProps {
   models: RankedModel[]
   sort: SortState
   onSort: (key: SortKey) => void
+  bestId?: string
 }
 
-export function RankingTable({ models, sort, onSort }: RankingTableProps) {
+export function RankingTable({ models, sort, onSort, bestId }: RankingTableProps) {
   const sortHeader = (key: SortKey, label: string, align: 'left' | 'right' = 'right') => (
     <TableSortLabel
       active={sort.key === key}
@@ -45,7 +47,6 @@ export function RankingTable({ models, sort, onSort }: RankingTableProps) {
         <TableHead>
           <TableRow>
             <TableCell width={56}>#</TableCell>
-            <TableCell width={80}>Leaderboard</TableCell>
             <TableCell>Model</TableCell>
             <TableCell>Modalities</TableCell>
             <TableCell>Retention</TableCell>
@@ -60,24 +61,39 @@ export function RankingTable({ models, sort, onSort }: RankingTableProps) {
           </TableRow>
         </TableHead>
         <TableBody>
-          {models.map((model, index) => (
-            <TableRow key={model.id}>
+          {models.map((model, index) => {
+            const isBest = model.id === bestId
+            return (
+            <TableRow
+              key={model.id}
+              sx={
+                isBest
+                  ? {
+                      backgroundColor: 'rgba(129, 140, 248, 0.12)',
+                      boxShadow: 'inset 4px 0 0 #818cf8',
+                      '&:hover': { backgroundColor: 'rgba(129, 140, 248, 0.18)' },
+                    }
+                  : undefined
+              }
+            >
               <TableCell>
                 <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 700 }}>
                   {index + 1}
                 </Typography>
               </TableCell>
               <TableCell>
-                <Typography variant="body2" color="text.secondary">
-                  #{model.rank}
-                </Typography>
-              </TableCell>
-              <TableCell>
-                <Typography variant="body1" sx={{ fontWeight: 600 }}>
-                  {model.name}
-                </Typography>
+                <Stack spacing={0.5} sx={{ alignItems: 'flex-start' }}>
+                  {isBest && (
+                    <Tooltip title="Highest strength per dollar among models at or above median strength" arrow>
+                      <Chip size="small" color="primary" label="Best value" />
+                    </Tooltip>
+                  )}
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                    {displayName(model.name)}
+                  </Typography>
+                </Stack>
                 <Typography variant="caption" color="text.secondary" sx={{ fontFamily: 'monospace' }}>
-                  {model.id} · {formatTokens(model.tokens)} tokens/wk · {formatContext(model.contextLength)} ctx
+                  {model.id} · {formatContext(model.contextLength)} ctx
                 </Typography>
               </TableCell>
               <TableCell>
@@ -114,7 +130,8 @@ export function RankingTable({ models, sort, onSort }: RankingTableProps) {
                 )}
               </TableCell>
             </TableRow>
-          ))}
+            )
+          })}
         </TableBody>
       </Table>
       {models.length === 0 && (

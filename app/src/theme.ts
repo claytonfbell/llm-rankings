@@ -2,12 +2,12 @@ import { createTheme } from '@mui/material/styles'
 
 export const theme = createTheme({
   palette: {
-    mode: 'light',
-    primary: { main: '#4f46e5', contrastText: '#ffffff' },
-    secondary: { main: '#0d9488' },
-    background: { default: '#f5f7fb', paper: '#ffffff' },
-    text: { primary: '#1e293b', secondary: '#64748b' },
-    divider: '#e2e8f0',
+    mode: 'dark',
+    primary: { main: '#818cf8', contrastText: '#0b1020' },
+    secondary: { main: '#2dd4bf' },
+    background: { default: '#0b1020', paper: '#131a2e' },
+    text: { primary: '#e2e8f0', secondary: '#94a3b8' },
+    divider: '#1f2a44',
   },
   shape: { borderRadius: 12 },
   typography: {
@@ -26,8 +26,8 @@ export const theme = createTheme({
       styleOverrides: {
         head: {
           fontWeight: 600,
-          color: '#475569',
-          backgroundColor: '#f8fafc',
+          color: '#94a3b8',
+          backgroundColor: '#0f1729',
           textTransform: 'uppercase',
           fontSize: '0.75rem',
           letterSpacing: '0.04em',
@@ -37,7 +37,7 @@ export const theme = createTheme({
     MuiTableRow: {
       styleOverrides: {
         root: {
-          '&:hover': { backgroundColor: '#f1f5f9' },
+          '&:hover': { backgroundColor: '#18223a' },
         },
       },
     },

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
-import { Box, Card, Chip, Container, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
-import { BestValueCard } from '../components/BestValueCard'
+import { Box, Button, Card, Chip, Container, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
+import GitHubIcon from '@mui/icons-material/GitHub'
 import { RankingTable } from '../components/RankingTable'
 import {
   bestValue,
@@ -35,22 +35,33 @@ function RankingsPage() {
   return (
     <Box sx={{ minHeight: '100vh', py: 6 }}>
       <Container maxWidth="lg">
-        <Stack spacing={1} sx={{ mb: 4 }}>
-          <Typography variant="overline" color="primary.main" sx={{ fontWeight: 700 }}>
-            OpenRouter LLM Leaderboard
-          </Typography>
-          <Typography variant="h1" sx={{ fontSize: { xs: '2rem', md: '2.5rem' } }}>
-            Top {rankings.models.length} models, ranked by cost
-          </Typography>
-          <Typography color="text.secondary">
-            Week of {period.date} · Blended cost assumes {blendRatio.input}:{blendRatio.output} input to output tokens.
-            Snapshot generated{' '}
-            {new Date(generatedAt).toLocaleString('en-US', { timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'short' })}{' '}
-            UTC.
-          </Typography>
+        <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between', alignItems: 'flex-start', mb: 4 }}>
+          <Stack spacing={1}>
+            <Typography variant="overline" color="primary.main" sx={{ fontWeight: 700 }}>
+              OpenRouter LLM Leaderboard
+            </Typography>
+            <Typography variant="h1" sx={{ fontSize: { xs: '2rem', md: '2.5rem' } }}>
+              Top {rankings.models.length} models, ranked by cost
+            </Typography>
+            <Typography color="text.secondary">
+              Week of {period.date} · Blended cost assumes {blendRatio.input}:{blendRatio.output} input to output tokens.
+              Snapshot generated{' '}
+              {new Date(generatedAt).toLocaleString('en-US', { timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'short' })}{' '}
+              UTC.
+            </Typography>
+          </Stack>
+          <Button
+            variant="outlined"
+            color="inherit"
+            href="https://github.com/claytonfbell/llm-model-rankings"
+            target="_blank"
+            rel="noopener noreferrer"
+            startIcon={<GitHubIcon />}
+            sx={{ flexShrink: 0, borderColor: 'divider', color: 'text.primary' }}
+          >
+            GitHub
+          </Button>
         </Stack>
-
-        {best && <BestValueCard model={best} />}
 
         <Card elevation={0} sx={{ border: 1, borderColor: 'divider', overflow: 'hidden' }}>
           <Stack
@@ -86,12 +97,13 @@ function RankingsPage() {
             <Chip size="small" variant="outlined" label="Prices are USD per million tokens" />
           </Stack>
 
-          <RankingTable models={sorted} sort={sort} onSort={handleSort} />
+          <RankingTable models={sorted} sort={sort} onSort={handleSort} bestId={best?.id} />
         </Card>
 
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 2 }}>
-          Leaderboard # is the rank on OpenRouter's weekly text leaderboard. Strength is the Artificial Analysis
-          Intelligence Index; n/a means no score is available. ZDR means at least one endpoint offers zero data
+          Strength is the Artificial Analysis
+          Intelligence Index v{rankings.strengthVersion}, run at each model's reasoning setting (Max, Xhigh, or
+          Non-reasoning); n/a means no score is available. ZDR means at least one endpoint offers zero data
           retention. Sources: OpenRouter, Artificial Analysis.
         </Typography>
       </Container>

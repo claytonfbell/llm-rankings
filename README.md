@@ -1,5 +1,7 @@
 # LLM Model Rankings
 
+Source: https://github.com/claytonfbell/llm-model-rankings · Live: https://llmrankings.claybell.net
+
 A TanStack Start SPA that shows the top 20 models on the OpenRouter LLM leaderboard (weekly text rankings), listed by cost, with input, output, and blended prices, modality icons, and model strength. You can sort by cost or strength.
 
 ## Layout

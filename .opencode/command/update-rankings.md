@@ -32,6 +32,7 @@ For each model:
 - `outputPerM`: `pricing.completion` × 1,000,000, rounded to 6 decimals (null if missing)
 - `blendedPerM`: `(3 × inputPerM + outputPerM) / 4`, rounded to 6 decimals (null if either price is null)
 - `strength`: `benchmarks.artificial_analysis.intelligence_index` (null if missing)
+- `strengthEffort`: from `GET /benchmarks?source=artificial-analysis&task_type=intelligence&max_results=200`. Find the row whose `model_permaslug` equals the model's `canonical_slug`. Take the first item in the parentheses of its `display_name` (for example `"Claude Opus 5.6 (Max, Default Fallback)"` gives `Max`, and `"DeepSeek V4.1 Flash 1214 (Non-reasoning)"` gives `Non-reasoning`). Use null if there is no row or no parentheses.
 - `inputModalities`: `architecture.input_modalities`
 - `outputModalities`: `architecture.output_modalities`
 - `contextLength`: `context_length`
@@ -47,9 +48,10 @@ Overwrite `data/rankings.json` with this shape. Keep the top-level keys and fiel
   "source": {
     "rankings": "OpenRouter GET /datasets/rankings-daily (period=week, modality=text)",
     "models": "OpenRouter GET /models",
-    "strength": "Artificial Analysis Intelligence Index (via OpenRouter /models benchmarks)",
+    "strength": "Artificial Analysis Intelligence Index v5.1.1 (via OpenRouter /models benchmarks)",
     "zdr": "OpenRouter GET /models?zdr=true (model has at least one zero-data-retention endpoint)"
   },
+  "strengthVersion": "5.1.1",
   "period": { "type": "week", "date": "<latest date>" },
   "blendRatio": { "input": 3, "output": 1 },
   "models": [ ... 20 entries ... ]
