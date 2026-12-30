@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-30T21:43:31.190Z",
+  "source": {
+    "rankings": "OpenRouter GET /datasets/rankings-daily (period=week, modality=text)",
+    "models": "OpenRouter GET /models",
+    "strength": "Artificial Analysis Intelligence Index (via OpenRouter /models benchmarks)"
+  },
+  "period": {
+    "type": "week",
+    "date": "2026-12-28"
+  },
+  "blendRatio": { "input": 3, "output": 1 },
+  "models": [
+    { "rank": 1, "id": "deepseek/deepseek-v4.1-flash-1214:tee", "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (TEE)", "provider": "deepseek", "tokens": 54941008998315, "inputPerM": 0.21, "outputPerM": 1.1, "blendedPerM": 0.4325, "strength": 40, "inputModalities": ["text", "image"], "outputModalities": ["text"], "contextLength": 1048576 },
+    { "rank": 2, "id": "deepseek/deepseek-v4.1-flash-1017:tee", "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (TEE)", "provider": "deepseek", "tokens": 12114852884232, "inputPerM": 0.3, "outputPerM": 1.2, "blendedPerM": 0.525, "strength": 31, "inputModalities": ["text", "image"], "outputModalities": ["text"], "contextLength": 1048576 },
+    { "rank": 3, "id": "tencent/hy4.1-flash", "name": "Tencent: Hy4.1 flash", "provider": "tencent", "tokens": 10868960553342, "inputPerM": 0.055, "outputPerM": 0.165, "blendedPerM": 0.0825, "strength": null, "inputModalities": ["text", "image"], "outputModalities": ["text"], "contextLength": 1048576 },
+    { "rank": 4, "id": "deepseek/deepseek-v4.1-flash", "name": "DeepSeek: DeepSeek V4.1 Flash", "provider": "deepseek", "tokens": 3885307673091, "inputPerM": 0.13, "outputPerM": 0.59, "blendedPerM": 0.245, "strength": 25, "inputModalities": ["text", "image"], "outputModalities": ["text"], "contextLength": 1048576 },
+    { "rank": 5, "id": "upstage/solar-mini-4-5", "name": "Upstage: Solar Mini 4.5", "provider": "upstage", "tokens": 3201107645472, "inputPerM": 0.03, "outputPerM": 0.12, "blendedPerM": 0.0525, "strength": 23, "inputModalities": ["text"], "outputModalities": ["text"], "contextLength": 524288 },
+    { "rank": 6, "id": "z-ai/glm-5.3-flash:tee", "name": "Z.ai: GLM 5.3 Flash (TEE)", "provider": "z-ai", "tokens": 3068746231210, "inputPerM": 0.08, "outputPerM": 0.5, "blendedPerM": 0.185, "strength": 26, "inputModalities": ["text", "image", "video"], "outputModalities": ["text"], "contextLength": 1048576 },
+    { "rank": 7, "id": "openai/gpt-6-luna", "name": "OpenAI: GPT-6 Luna", "provider": "openai", "tokens": 2966557140139, "inputPerM": 0.1, "outputPerM": 0.5, "blendedPerM": 0.2, "strength": 24, "inputModalities": ["file", "image", "text"], "outputModalities": ["text"], "contextLength": 1050000 },
+    { "rank": 8, "id": "minimax/minimax-m4", "name": "MiniMax: MiniMax M4", "provider": "minimax", "tokens": 2689271759863, "inputPerM": 0.8, "outputPerM": 3.1, "blendedPerM": 1.375, "strength": 43, "inputModalities": ["text", "image", "video"], "outputModalities": ["text"], "contextLength": 1048576 },
+    { "rank": 9, "id": "moonshotai/kimi-k3.1-pro:tee", "name": "MoonshotAI: Kimi K3.1 Pro (TEE)", "provider": "moonshotai", "tokens": 2591955732604, "inputPerM": 4, "outputPerM": 20, "blendedPerM": 8, "strength": 43, "inputModalities": ["text", "image", "video"], "outputModalities": ["text"], "contextLength": 1048576 },
+    { "rank": 10, "id": "anthropic/claude-opus-5.5:batch", "name": "Anthropic: Claude Opus 5.5 (batch)", "provider": "anthropic", "tokens": 1922046814415, "inputPerM": 2, "outputPerM": 10, "blendedPerM": 4, "strength": 55, "inputModalities": ["text", "image", "file"], "outputModalities": ["text"], "contextLength": 1000000 },
+    { "rank": 11, "id": "meta/muse-ember-1.1", "name": "Meta: Muse Ember 1.1", "provider": "meta", "tokens": 1875179300987, "inputPerM": 0.07, "outputPerM": 0.35, "blendedPerM": 0.14, "strength": 37, "inputModalities": ["text", "image", "video", "file", "audio"], "outputModalities": ["text"], "contextLength": 1048576 },
+    { "rank": 12, "id": "moonshotai/kimi-k3.2-flash", "name": "MoonshotAI: Kimi K3.2 Flash", "provider": "moonshotai", "tokens": 1651914540001, "inputPerM": 0.3, "outputPerM": 1.2, "blendedPerM": 0.525, "strength": 44, "inputModalities": ["text", "image", "video"], "outputModalities": ["text"], "contextLength": 1048576 },
+    { "rank": 13, "id": "mistralai/mistral-5-flash", "name": "Mistral: Mistral 5 Flash", "provider": "mistralai", "tokens": 1610486944403, "inputPerM": 0.105, "outputPerM": 0.3, "blendedPerM": 0.15375, "strength": 37, "inputModalities": ["text", "image"], "outputModalities": ["text"], "contextLength": 1048576 },
+    { "rank": 14, "id": "google/gemini-4-neon", "name": "Google: Gemini 4 Neon", "provider": "google", "tokens": 1280974396397, "inputPerM": 3, "outputPerM": 15, "blendedPerM": 6, "strength": 59, "inputModalities": ["audio", "file", "image", "text", "video"], "outputModalities": ["text"], "contextLength": 1048576 },
+    { "rank": 15, "id": "anthropic/claude-haiku-5.5:batch", "name": "Anthropic: Claude Haiku 5.5 (batch)", "provider": "anthropic", "tokens": 1277615706613, "inputPerM": 0.05, "outputPerM": 0.25, "blendedPerM": 0.1, "strength": 34, "inputModalities": ["text", "image", "file"], "outputModalities": ["text"], "contextLength": 1000000 },
+    { "rank": 16, "id": "minimax/minimax-m3.1-flash", "name": "MiniMax: MiniMax M3.1 Flash", "provider": "minimax", "tokens": 1211575888340, "inputPerM": 0.09, "outputPerM": 0.38, "blendedPerM": 0.1625, "strength": null, "inputModalities": ["text", "image", "video"], "outputModalities": ["text"], "contextLength": 1048576 },
+    { "rank": 17, "id": "qwen/qwen4-35b-a3b:tee", "name": "Qwen: Qwen4 35B A3B (TEE)", "provider": "qwen", "tokens": 1015904917917, "inputPerM": 0.029, "outputPerM": 0.175, "blendedPerM": 0.0655, "strength": 24, "inputModalities": ["text", "image", "video"], "outputModalities": ["text"], "contextLength": 262144 },
+    { "rank": 18, "id": "deepseek/deepseek-v4-flash", "name": "DeepSeek: DeepSeek V4 Flash 0423", "provider": "deepseek", "tokens": 783272378470, "inputPerM": 0.09, "outputPerM": 0.18, "blendedPerM": 0.1125, "strength": null, "inputModalities": ["text"], "outputModalities": ["text"], "contextLength": 1048576 },
+    { "rank": 19, "id": "anthropic/claude-opus-5.6:batch", "name": "Anthropic: Claude Opus 5.6 (batch)", "provider": "anthropic", "tokens": 747422058287, "inputPerM": 2, "outputPerM": 10, "blendedPerM": 4, "strength": 65, "inputModalities": ["text", "image", "file"], "outputModalities": ["text"], "contextLength": 1000000 },
+    { "rank": 20, "id": "anthropic/claude-sonnet-5.5:batch", "name": "Anthropic: Claude Sonnet 5.5 (batch)", "provider": "anthropic", "tokens": 741062637995, "inputPerM": 1, "outputPerM": 5, "blendedPerM": 2, "strength": 52, "inputModalities": ["text", "image", "file"], "outputModalities": ["text"], "contextLength": 1000000 }
+  ]
+}
