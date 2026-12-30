@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { Box, Card, Chip, Container, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
+import { BestValueCard } from '../components/BestValueCard'
 import { RankingTable } from '../components/RankingTable'
 import {
+  bestValue,
   defaultDirection,
   rankings,
   sortModels,
@@ -18,6 +20,7 @@ function RankingsPage() {
   const [sort, setSort] = useState<SortState>({ key: 'cost', dir: defaultDirection.cost })
 
   const sorted = useMemo(() => sortModels(rankings.models, sort), [sort])
+  const best = useMemo(() => bestValue(rankings.models), [])
 
   const handleSort = (key: SortKey) => {
     setSort((current) =>
@@ -44,6 +47,8 @@ function RankingsPage() {
             Snapshot generated {new Date(generatedAt).toLocaleString('en-US')}.
           </Typography>
         </Stack>
+
+        {best && <BestValueCard model={best} />}
 
         <Card elevation={0} sx={{ border: 1, borderColor: 'divider', overflow: 'hidden' }}>
           <Stack

@@ -52,6 +52,23 @@ export function sortModels(models: RankedModel[], { key, dir }: SortState): Rank
   })
 }
 
+export function bestValue(models: RankedModel[]): RankedModel | null {
+  const scored = models.filter(
+    (m): m is RankedModel & { strength: number; blendedPerM: number } =>
+      m.strength != null && m.blendedPerM != null && m.blendedPerM > 0,
+  )
+  if (scored.length === 0) return null
+
+  const strengths = scored.map((m) => m.strength).sort((a, b) => a - b)
+  const mid = Math.floor(strengths.length / 2)
+  const median = strengths.length % 2 ? strengths[mid] : (strengths[mid - 1] + strengths[mid]) / 2
+
+  const candidates = scored.filter((m) => m.strength >= median)
+  return candidates.reduce((best, m) =>
+    m.strength / m.blendedPerM > best.strength / best.blendedPerM ? m : best,
+  )
+}
+
 const priceFormat = new Intl.NumberFormat('en-US', {
   style: 'currency',
   currency: 'USD',
