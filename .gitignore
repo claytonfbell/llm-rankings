@@ -4,3 +4,4 @@ app/.output
 app/.nitro
 app/.tanstack
 app/src/routeTree.gen.ts
+.DS_Store
