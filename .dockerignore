@@ -1,0 +1,8 @@
+.git
+.opencode
+**/node_modules
+app/.output
+app/.nitro
+app/.tanstack
+app/dist
+app/src/routeTree.gen.ts

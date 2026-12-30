@@ -44,7 +44,9 @@ function RankingsPage() {
           </Typography>
           <Typography color="text.secondary">
             Week of {period.date} · Blended cost assumes {blendRatio.input}:{blendRatio.output} input to output tokens.
-            Snapshot generated {new Date(generatedAt).toLocaleString('en-US')}.
+            Snapshot generated{' '}
+            {new Date(generatedAt).toLocaleString('en-US', { timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'short' })}{' '}
+            UTC.
           </Typography>
         </Stack>
 
