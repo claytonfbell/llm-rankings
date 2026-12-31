@@ -118,7 +118,10 @@ export function RankingTable({ models, sort, onSort, valueAwards = [] }: Ranking
                       <TableCell align="right">{formatPrice(model.inputPerM)}</TableCell>
                       <TableCell align="right">{formatPrice(model.outputPerM)}</TableCell>
                       <TableCell align="right">
-                        <Typography variant="body2" color="primary.main" sx={{ fontWeight: 700 }}>
+                        <Typography
+                          variant="body2"
+                          sx={{ fontWeight: 700, color: priceColor(model.blendedPerM) }}
+                        >
                           {formatPrice(model.blendedPerM)}
                         </Typography>
                       </TableCell>
@@ -190,7 +193,12 @@ export function RankingTable({ models, sort, onSort, valueAwards = [] }: Ranking
                       >
                         <PriceCell label="Input $/M" value={formatPrice(model.inputPerM)} />
                         <PriceCell label="Output $/M" value={formatPrice(model.outputPerM)} />
-                        <PriceCell label="Blended $/M" value={formatPrice(model.blendedPerM)} highlight />
+                        <PriceCell
+                          label="Blended $/M"
+                          value={formatPrice(model.blendedPerM)}
+                          highlight
+                          color={priceColor(model.blendedPerM)}
+                        />
                       </Box>
                     </Box>
                     <Box sx={{ flexShrink: 0 }}>
@@ -276,7 +284,26 @@ function strengthChipSx(strength: number) {
   }
 }
 
-function PriceCell({ label, value, highlight = false }: { label: string; value: string; highlight?: boolean }) {
+function priceColor(price: number | null): string {
+  if (price == null || price <= 0) return 'text.secondary'
+  const min = Math.log10(0.05)
+  const max = Math.log10(20)
+  const t = Math.min(1, Math.max(0, (Math.log10(price) - min) / (max - min)))
+  const hue = Math.round(140 * (1 - t))
+  return `hsl(${hue}, 80%, 68%)`
+}
+
+function PriceCell({
+  label,
+  value,
+  highlight = false,
+  color,
+}: {
+  label: string
+  value: string
+  highlight?: boolean
+  color?: string
+}) {
   return (
     <Box sx={{ minWidth: 0 }}>
       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', lineHeight: 1.2 }}>
@@ -284,8 +311,7 @@ function PriceCell({ label, value, highlight = false }: { label: string; value: 
       </Typography>
       <Typography
         variant="body2"
-        color={highlight ? 'primary.main' : 'text.primary'}
-        sx={{ fontWeight: highlight ? 700 : 500 }}
+        sx={{ fontWeight: highlight ? 700 : 500, color: color ?? (highlight ? 'primary.main' : 'text.primary') }}
       >
         {value}
       </Typography>
