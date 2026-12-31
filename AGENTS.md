@@ -1,5 +1,8 @@
 # AGENTS.md
 
+## Documentation
+- Keep `README.md` up to date whenever you change the app or its data: features, views, layout, commands, deploy steps, and metrics. Update it in the same commit as the code change.
+
 ## Layout
 - The repo root has no `package.json`. The TanStack Start SPA lives in `app/`. Run all npm commands from `app/`.
 - `data/rankings.json` is the snapshot the app renders. It is imported at build time from `app/src/lib/rankings.ts` (`../../../data/rankings.json`). Refresh it only with the `/update-rankings` command (`.opencode/command/update-rankings.md`), which uses the OpenRouter MCP. Do not hand-edit values or invent numbers.
