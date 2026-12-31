@@ -1,5 +1,5 @@
 {
-  "name": "llm-model-rankings-app",
+  "name": "llm-rankings",
   "private": true,
   "type": "module",
   "scripts": {

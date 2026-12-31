@@ -1,7 +1,7 @@
 services:
-  llm-model-rankings:
-    image: llm-model-rankings:latest
-    container_name: llm-model-rankings
+  llm-rankings:
+    image: llm-rankings:latest
+    container_name: llm-rankings
     # The image is built on a workstation and shipped with deploy.sh
     # (docker save | ssh docker load) — never pulled from a registry.
     pull_policy: never

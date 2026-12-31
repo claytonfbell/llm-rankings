@@ -102,7 +102,7 @@ function RankingsPage() {
           <Button
             variant="outlined"
             color="inherit"
-            href="https://github.com/claytonfbell/llm-model-rankings"
+            href="https://github.com/claytonfbell/llm-rankings"
             target="_blank"
             rel="noopener noreferrer"
             startIcon={<GitHubIcon />}

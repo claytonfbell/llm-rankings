@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy llm-model-rankings to the webserver, where nginx proxies
+# Deploy llm-rankings to the webserver, where nginx proxies
 # llmrankings.claybell.net -> http://127.0.0.1:3002.
 #
 # The app is stateless: the rankings snapshot is baked into the image, so a
@@ -12,11 +12,11 @@
 set -euo pipefail
 
 REMOTE=${1:-webserver}
-DEST=/opt/llm-model-rankings
-IMAGE=llm-model-rankings:latest
+DEST=/opt/llm-rankings
+IMAGE=llm-rankings:latest
 PLATFORM=linux/amd64
 SMOKE_PORT=3998
-SMOKE_NAME=llm-model-rankings-smoke
+SMOKE_NAME=llm-rankings-smoke
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 cd "$REPO_ROOT"
@@ -61,6 +61,8 @@ ssh "$REMOTE" "mkdir -p $DEST"
 scp -q docker-compose.yml "$REMOTE:$DEST/docker-compose.yml"
 
 echo "==> Restarting container"
+# Remove the pre-rename container if it is still running so it frees port 3002.
+ssh "$REMOTE" 'docker rm -f llm-model-rankings >/dev/null 2>&1 || true'
 ssh "$REMOTE" "cd $DEST && docker compose up -d --force-recreate --remove-orphans"
 
 echo "==> Pruning superseded image layers on $REMOTE"

@@ -1,5 +1,5 @@
 ---
-description: Build the llm-model-rankings Docker image and deploy it to the webserver (llmrankings.claybell.net)
+description: Build the llm-rankings Docker image and deploy it to the webserver (llmrankings.claybell.net)
 ---
 
 Deploy the app to production. This replaces the running container on the webserver, so confirm first.
@@ -9,7 +9,7 @@ Deploy the app to production. This replaces the running container on the webserv
 Before running anything, tell me what will happen and ask me to confirm:
 
 - the image is built locally for `linux/amd64`, smoke-tested, and copied to the `webserver` SSH alias
-- the container `llm-model-rankings` on `webserver` is replaced, serving `127.0.0.1:3002`
+- the container `llm-rankings` on `webserver` is replaced, serving `127.0.0.1:3002`
 - the public site at `https://llmrankings.claybell.net` picks up the new build
 
 Continue only after I approve. If I haven't approved, stop.

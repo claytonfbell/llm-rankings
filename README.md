@@ -1,6 +1,6 @@
 # LLM Rankings
 
-Source: https://github.com/claytonfbell/llm-model-rankings · Live: https://llmrankings.claybell.net
+Source: https://github.com/claytonfbell/llm-rankings · Live: https://llmrankings.claybell.net
 
 A TanStack Start SPA that shows the most-used text-output models on the OpenRouter LLM leaderboard (weekly rankings), with input, output, and blended prices, input modality icons, retention chips (ZDR and TEE), and model strength.
 
@@ -57,7 +57,7 @@ npx tsc --noEmit   # typecheck
 
 ## Deploying
 
-The site is served from the `webserver` host as the Docker container `llm-model-rankings` on `127.0.0.1:3002`, with nginx proxying `llmrankings.claybell.net`. Run `/deploy` in OpenCode, or `./deploy.sh` from the repo root. The script builds the image for `linux/amd64`, smoke-tests it on `127.0.0.1:3998`, copies it to `webserver`, and replaces the container. The rankings snapshot is baked into the image, so run `/update-rankings` before `/deploy` to publish new data.
+The site is served from the `webserver` host as the Docker container `llm-rankings` on `127.0.0.1:3002`, with nginx proxying `llmrankings.claybell.net`. Run `/deploy` in OpenCode, or `./deploy.sh` from the repo root. The script builds the image for `linux/amd64`, smoke-tests it on `127.0.0.1:3998`, copies it to `webserver`, and replaces the container. The rankings snapshot is baked into the image, so run `/update-rankings` before `/deploy` to publish new data.
 
 ## Metrics
 
