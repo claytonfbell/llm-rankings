@@ -82,9 +82,13 @@ function RankingsPage() {
   const { blendRatio, period, generatedAt } = rankings
 
   return (
-    <Box sx={{ minHeight: '100vh', py: 6 }}>
+    <Box sx={{ minHeight: '100vh', py: { xs: 3, md: 6 } }}>
       <Container maxWidth="lg">
-        <Stack direction="row" spacing={2} sx={{ justifyContent: 'space-between', alignItems: 'flex-start', mb: 4 }}>
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          spacing={2}
+          sx={{ justifyContent: 'space-between', alignItems: 'flex-start', mb: { xs: 3, md: 4 } }}
+        >
           <Stack spacing={1}>
             <Typography variant="overline" color="primary.main" sx={{ fontWeight: 700 }}>
               OpenRouter LLM Leaderboard
@@ -117,7 +121,7 @@ function RankingsPage() {
             direction={{ xs: 'column', md: 'row' }}
             spacing={2}
             sx={{
-              px: 3,
+              px: { xs: 2, md: 3 },
               pt: 1,
               pb: { xs: 1, md: 0 },
               borderBottom: 1,
@@ -134,8 +138,8 @@ function RankingsPage() {
                 minHeight: 56,
                 '& .MuiTab-root': {
                   minHeight: 56,
-                  px: 3,
-                  fontSize: '1rem',
+                  px: { xs: 2, md: 3 },
+                  fontSize: { xs: '0.9rem', md: '1rem' },
                   fontWeight: 700,
                   textTransform: 'none',
                 },

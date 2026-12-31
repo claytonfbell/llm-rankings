@@ -31,6 +31,12 @@ interface RankingTableProps {
   valueAwards?: ValueAward[]
 }
 
+const awardRowSx = {
+  backgroundColor: 'rgba(129, 140, 248, 0.12)',
+  boxShadow: 'inset 4px 0 0 #818cf8',
+  '&:hover': { backgroundColor: 'rgba(129, 140, 248, 0.18)' },
+}
+
 export function RankingTable({ models, sort, onSort, valueAwards = [] }: RankingTableProps) {
   const awardsByModel = new Map<string, ValueAward[]>()
   for (const award of valueAwards) {
@@ -52,112 +58,214 @@ export function RankingTable({ models, sort, onSort, valueAwards = [] }: Ranking
   )
 
   return (
-    <TableContainer>
-      <Table size="medium">
-        <TableHead>
-          <TableRow>
-            <TableCell width={56}>#</TableCell>
-            <TableCell>Model</TableCell>
-            <TableCell>Modalities</TableCell>
-            <TableCell>Retention</TableCell>
-            <TableCell align="right">Input $/M</TableCell>
-            <TableCell align="right">Output $/M</TableCell>
-            <TableCell align="right" sortDirection={sort.key === 'cost' ? sort.dir : false}>
-              {sortHeader('cost', 'Blended $/M')}
-            </TableCell>
-            <TableCell align="right" sortDirection={sort.key === 'strength' ? sort.dir : false}>
-              {sortHeader('strength', 'Strength')}
-            </TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {models.map((model, index) => {
-            const awards = awardsByModel.get(model.id) ?? []
-            const hasAward = awards.length > 0
-            return (
-            <TableRow
-              key={model.id}
-              sx={
-                hasAward
-                  ? {
-                      backgroundColor: 'rgba(129, 140, 248, 0.12)',
-                      boxShadow: 'inset 4px 0 0 #818cf8',
-                      '&:hover': { backgroundColor: 'rgba(129, 140, 248, 0.18)' },
-                    }
-                  : undefined
-              }
-            >
-              <TableCell>
-                <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 700 }}>
-                  {index + 1}
-                </Typography>
-              </TableCell>
-              <TableCell>
-                <Stack spacing={0.5} sx={{ alignItems: 'flex-start' }}>
-                  {awards.length > 0 && (
-                    <Stack direction="row" spacing={0.5} sx={{ flexWrap: 'wrap', gap: 0.5 }}>
-                      {awards.map((award, awardIndex) => (
-                        <Tooltip key={`${award.modelId}-${award.label}-${awardIndex}`} title={award.tooltip} arrow>
-                          <Chip size="small" color="primary" label={award.label} />
-                        </Tooltip>
-                      ))}
-                    </Stack>
-                  )}
-                  <Typography variant="body1" sx={{ fontWeight: 600 }}>
-                    {displayName(model.name)}
-                  </Typography>
-                </Stack>
-                <Typography variant="caption" color="text.secondary" sx={{ fontFamily: 'monospace' }}>
-                  {model.id} · {formatContext(model.contextLength)} ctx
-                </Typography>
-              </TableCell>
-              <TableCell>
-                <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-                  <ModalityIcons modalities={model.inputModalities} />
-                  {model.outputModalities.some((m) => m !== 'text') && (
-                    <Chip size="small" variant="outlined" label={`→ ${model.outputModalities.join(', ')}`} />
-                  )}
-                </Stack>
-              </TableCell>
-              <TableCell>
-                <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
-                  <RetentionChip zdr={model.zdr} />
-                  {model.id.endsWith(':tee') && <TeeChip />}
-                </Stack>
-              </TableCell>
-              <TableCell align="right">{formatPrice(model.inputPerM)}</TableCell>
-              <TableCell align="right">{formatPrice(model.outputPerM)}</TableCell>
-              <TableCell align="right">
-                <Typography variant="body2" color="primary.main" sx={{ fontWeight: 700 }}>
-                  {formatPrice(model.blendedPerM)}
-                </Typography>
-              </TableCell>
-              <TableCell align="right">
-                {model.strength == null ? (
-                  <Typography variant="body2" color="text.secondary">
-                    n/a
-                  </Typography>
-                ) : (
-                  <Chip
-                    size="small"
-                    label={model.strength}
-                    color={model.strength >= 50 ? 'secondary' : 'default'}
-                    variant={model.strength >= 50 ? 'filled' : 'outlined'}
-                    sx={{ fontWeight: 700, minWidth: 44 }}
-                  />
-                )}
-              </TableCell>
-            </TableRow>
-            )
-          })}
-        </TableBody>
-      </Table>
-      {models.length === 0 && (
+    <>
+      {models.length === 0 ? (
         <Box sx={{ p: 4, textAlign: 'center' }}>
           <Typography color="text.secondary">No models in the current snapshot.</Typography>
         </Box>
+      ) : (
+        <>
+          <TableContainer sx={{ display: { xs: 'none', md: 'block' } }}>
+            <Table size="medium">
+              <TableHead>
+                <TableRow>
+                  <TableCell width={56}>#</TableCell>
+                  <TableCell>Model</TableCell>
+                  <TableCell>Modalities</TableCell>
+                  <TableCell>Retention</TableCell>
+                  <TableCell align="right">Input $/M</TableCell>
+                  <TableCell align="right">Output $/M</TableCell>
+                  <TableCell align="right" sortDirection={sort.key === 'cost' ? sort.dir : false}>
+                    {sortHeader('cost', 'Blended $/M')}
+                  </TableCell>
+                  <TableCell align="right" sortDirection={sort.key === 'strength' ? sort.dir : false}>
+                    {sortHeader('strength', 'Strength')}
+                  </TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {models.map((model, index) => {
+                  const awards = awardsByModel.get(model.id) ?? []
+                  const hasAward = awards.length > 0
+                  return (
+                    <TableRow key={model.id} sx={hasAward ? awardRowSx : undefined}>
+                      <TableCell>
+                        <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 700 }}>
+                          {index + 1}
+                        </Typography>
+                      </TableCell>
+                      <TableCell>
+                        <Stack spacing={0.5} sx={{ alignItems: 'flex-start' }}>
+                          <AwardChips awards={awards} />
+                          <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                            {displayName(model.name)}
+                          </Typography>
+                        </Stack>
+                        <Typography variant="caption" color="text.secondary" sx={{ fontFamily: 'monospace' }}>
+                          {model.id} · {formatContext(model.contextLength)} ctx
+                        </Typography>
+                      </TableCell>
+                      <TableCell>
+                        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+                          <ModalityIcons modalities={model.inputModalities} />
+                          <OutputModalityChip model={model} />
+                        </Stack>
+                      </TableCell>
+                      <TableCell>
+                        <RetentionBadges model={model} />
+                      </TableCell>
+                      <TableCell align="right">{formatPrice(model.inputPerM)}</TableCell>
+                      <TableCell align="right">{formatPrice(model.outputPerM)}</TableCell>
+                      <TableCell align="right">
+                        <Typography variant="body2" color="primary.main" sx={{ fontWeight: 700 }}>
+                          {formatPrice(model.blendedPerM)}
+                        </Typography>
+                      </TableCell>
+                      <TableCell align="right">
+                        <StrengthBadge strength={model.strength} />
+                      </TableCell>
+                    </TableRow>
+                  )
+                })}
+              </TableBody>
+            </Table>
+          </TableContainer>
+
+          <Box sx={{ display: { xs: 'block', md: 'none' } }}>
+            {models.map((model, index) => {
+              const awards = awardsByModel.get(model.id) ?? []
+              const hasAward = awards.length > 0
+              return (
+                <Box
+                  key={model.id}
+                  sx={{
+                    px: 2,
+                    py: 2,
+                    borderBottom: 1,
+                    borderColor: 'divider',
+                    '&:last-of-type': { borderBottom: 0 },
+                    ...(hasAward ? awardRowSx : {}),
+                  }}
+                >
+                  <Stack direction="row" spacing={1.5} sx={{ alignItems: 'flex-start' }}>
+                    <Typography
+                      variant="body2"
+                      color="text.secondary"
+                      sx={{ fontWeight: 700, minWidth: 20, pt: '2px' }}
+                    >
+                      {index + 1}
+                    </Typography>
+                    <Box sx={{ flex: 1, minWidth: 0 }}>
+                      <Stack spacing={0.5} sx={{ alignItems: 'flex-start' }}>
+                        <AwardChips awards={awards} />
+                        <Typography variant="body1" sx={{ fontWeight: 600, overflowWrap: 'anywhere' }}>
+                          {displayName(model.name)}
+                        </Typography>
+                      </Stack>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ display: 'block', fontFamily: 'monospace', overflowWrap: 'anywhere' }}
+                      >
+                        {model.id} · {formatContext(model.contextLength)} ctx
+                      </Typography>
+                      <Stack
+                        direction="row"
+                        spacing={1}
+                        useFlexGap
+                        sx={{ flexWrap: 'wrap', alignItems: 'center', mt: 1 }}
+                      >
+                        <ModalityIcons modalities={model.inputModalities} />
+                        <OutputModalityChip model={model} />
+                        <RetentionBadges model={model} />
+                      </Stack>
+                      <Box
+                        sx={{
+                          display: 'grid',
+                          gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                          gap: 1,
+                          mt: 1.5,
+                        }}
+                      >
+                        <PriceCell label="Input $/M" value={formatPrice(model.inputPerM)} />
+                        <PriceCell label="Output $/M" value={formatPrice(model.outputPerM)} />
+                        <PriceCell label="Blended $/M" value={formatPrice(model.blendedPerM)} highlight />
+                      </Box>
+                    </Box>
+                    <Box sx={{ flexShrink: 0 }}>
+                      <StrengthBadge strength={model.strength} />
+                    </Box>
+                  </Stack>
+                </Box>
+              )
+            })}
+          </Box>
+        </>
       )}
-    </TableContainer>
+    </>
+  )
+}
+
+function AwardChips({ awards }: { awards: ValueAward[] }) {
+  if (awards.length === 0) return null
+  return (
+    <Stack direction="row" spacing={0.5} sx={{ flexWrap: 'wrap', gap: 0.5 }}>
+      {awards.map((award, awardIndex) => (
+        <Tooltip key={`${award.modelId}-${award.label}-${awardIndex}`} title={award.tooltip} arrow>
+          <Chip size="small" color="primary" label={award.label} />
+        </Tooltip>
+      ))}
+    </Stack>
+  )
+}
+
+function OutputModalityChip({ model }: { model: RankedModel }) {
+  if (!model.outputModalities.some((m) => m !== 'text')) return null
+  return <Chip size="small" variant="outlined" label={`→ ${model.outputModalities.join(', ')}`} />
+}
+
+function RetentionBadges({ model }: { model: RankedModel }) {
+  return (
+    <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
+      <RetentionChip zdr={model.zdr} />
+      {model.id.endsWith(':tee') && <TeeChip />}
+    </Stack>
+  )
+}
+
+function StrengthBadge({ strength }: { strength: number | null }) {
+  if (strength == null) {
+    return (
+      <Typography variant="body2" color="text.secondary">
+        n/a
+      </Typography>
+    )
+  }
+  return (
+    <Chip
+      size="small"
+      label={strength}
+      color={strength >= 50 ? 'secondary' : 'default'}
+      variant={strength >= 50 ? 'filled' : 'outlined'}
+      sx={{ fontWeight: 700, minWidth: 44 }}
+    />
+  )
+}
+
+function PriceCell({ label, value, highlight = false }: { label: string; value: string; highlight?: boolean }) {
+  return (
+    <Box sx={{ minWidth: 0 }}>
+      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', lineHeight: 1.2 }}>
+        {label}
+      </Typography>
+      <Typography
+        variant="body2"
+        color={highlight ? 'primary.main' : 'text.primary'}
+        sx={{ fontWeight: highlight ? 700 : 500 }}
+      >
+        {value}
+      </Typography>
+    </Box>
   )
 }
 
