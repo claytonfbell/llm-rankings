@@ -19,6 +19,7 @@ import {
   type RankedModel,
   type SortKey,
   type SortState,
+  type ValueAward,
 } from '../lib/rankings'
 import { ModalityIcons } from './ModalityIcons'
 import { RetentionChip, TeeChip } from './RetentionChip'
@@ -27,10 +28,19 @@ interface RankingTableProps {
   models: RankedModel[]
   sort: SortState
   onSort: (key: SortKey) => void
-  bestId?: string
+  valueAwards?: ValueAward[]
 }
 
-export function RankingTable({ models, sort, onSort, bestId }: RankingTableProps) {
+export function RankingTable({ models, sort, onSort, valueAwards = [] }: RankingTableProps) {
+  const awardsByModel = new Map<string, ValueAward[]>()
+  for (const award of valueAwards) {
+    const existing = awardsByModel.get(award.modelId)
+    if (existing) {
+      existing.push(award)
+    } else {
+      awardsByModel.set(award.modelId, [award])
+    }
+  }
   const sortHeader = (key: SortKey, label: string, align: 'left' | 'right' = 'right') => (
     <TableSortLabel
       active={sort.key === key}
@@ -62,12 +72,13 @@ export function RankingTable({ models, sort, onSort, bestId }: RankingTableProps
         </TableHead>
         <TableBody>
           {models.map((model, index) => {
-            const isBest = model.id === bestId
+            const awards = awardsByModel.get(model.id) ?? []
+            const hasAward = awards.length > 0
             return (
             <TableRow
               key={model.id}
               sx={
-                isBest
+                hasAward
                   ? {
                       backgroundColor: 'rgba(129, 140, 248, 0.12)',
                       boxShadow: 'inset 4px 0 0 #818cf8',
@@ -83,10 +94,14 @@ export function RankingTable({ models, sort, onSort, bestId }: RankingTableProps
               </TableCell>
               <TableCell>
                 <Stack spacing={0.5} sx={{ alignItems: 'flex-start' }}>
-                  {isBest && (
-                    <Tooltip title="Highest strength per dollar among models at or above median strength" arrow>
-                      <Chip size="small" color="primary" label="Best value" />
-                    </Tooltip>
+                  {awards.length > 0 && (
+                    <Stack direction="row" spacing={0.5} sx={{ flexWrap: 'wrap', gap: 0.5 }}>
+                      {awards.map((award, awardIndex) => (
+                        <Tooltip key={`${award.modelId}-${award.label}-${awardIndex}`} title={award.tooltip} arrow>
+                          <Chip size="small" color="primary" label={award.label} />
+                        </Tooltip>
+                      ))}
+                    </Stack>
                   )}
                   <Typography variant="body1" sx={{ fontWeight: 600 }}>
                     {displayName(model.name)}

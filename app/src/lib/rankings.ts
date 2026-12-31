@@ -59,21 +59,48 @@ export function sortModels(models: RankedModel[], { key, dir }: SortState): Rank
   })
 }
 
-export function bestValue(models: RankedModel[]): RankedModel | null {
+export interface ValueAward {
+  modelId: string
+  label: string
+  tooltip: string
+}
+
+const valueTiers = [
+  { minStrength: null, label: 'Best value overall' },
+  { minStrength: 45, label: 'Best value ≥ 45' },
+  { minStrength: 50, label: 'Best value ≥ 50' },
+] as const
+
+export function bestValues(models: RankedModel[]): ValueAward[] {
   const scored = models.filter(
     (m): m is RankedModel & { strength: number; blendedPerM: number } =>
       m.strength != null && m.blendedPerM != null && m.blendedPerM > 0,
   )
-  if (scored.length === 0) return null
+  if (scored.length === 0) return []
 
-  const strengths = scored.map((m) => m.strength).sort((a, b) => a - b)
-  const mid = Math.floor(strengths.length / 2)
-  const median = strengths.length % 2 ? strengths[mid] : (strengths[mid - 1] + strengths[mid]) / 2
+  const awards: ValueAward[] = []
+  for (const tier of valueTiers) {
+    const candidates =
+      tier.minStrength == null
+        ? scored
+        : scored.filter((m) => m.strength >= tier.minStrength)
+    if (candidates.length === 0) continue
 
-  const candidates = scored.filter((m) => m.strength >= median)
-  return candidates.reduce((best, m) =>
-    m.strength / m.blendedPerM > best.strength / best.blendedPerM ? m : best,
-  )
+    const best = candidates.reduce((currentBest, m) =>
+      m.strength / m.blendedPerM > currentBest.strength / currentBest.blendedPerM ? m : currentBest,
+    )
+    const criterion =
+      tier.minStrength == null
+        ? 'across all scored models'
+        : `among models with strength ≥ ${tier.minStrength}`
+
+    awards.push({
+      modelId: best.id,
+      label: tier.label,
+      tooltip: `Highest strength per dollar ${criterion}: ${best.strength} strength at ${formatPrice(best.blendedPerM)}/M (${(best.strength / best.blendedPerM).toFixed(1)} strength per $/M).`,
+    })
+  }
+  return awards
 }
 
 const priceFormat = new Intl.NumberFormat('en-US', {

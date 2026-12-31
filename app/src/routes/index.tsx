@@ -4,7 +4,7 @@ import { Box, Button, Card, Chip, Container, Stack, ToggleButton, ToggleButtonGr
 import GitHubIcon from '@mui/icons-material/GitHub'
 import { RankingTable } from '../components/RankingTable'
 import {
-  bestValue,
+  bestValues,
   defaultDirection,
   rankings,
   sortModels,
@@ -16,11 +16,19 @@ export const Route = createFileRoute('/')({
   component: RankingsPage,
 })
 
+type ViewKey = SortKey | 'bestValue'
+
 function RankingsPage() {
   const [sort, setSort] = useState<SortState>({ key: 'cost', dir: defaultDirection.cost })
+  const [bestValueOnly, setBestValueOnly] = useState(false)
 
-  const sorted = useMemo(() => sortModels(rankings.models, sort), [sort])
-  const best = useMemo(() => bestValue(rankings.models), [])
+  const valueAwards = useMemo(() => bestValues(rankings.models), [])
+  const valueAwardIds = useMemo(() => new Set(valueAwards.map((award) => award.modelId)), [valueAwards])
+
+  const sorted = useMemo(() => {
+    const models = sortModels(rankings.models, sort)
+    return bestValueOnly ? models.filter((model) => valueAwardIds.has(model.id)) : models
+  }, [sort, bestValueOnly, valueAwardIds])
 
   const handleSort = (key: SortKey) => {
     setSort((current) =>
@@ -28,6 +36,30 @@ function RankingsPage() {
         ? { key, dir: current.dir === 'asc' ? 'desc' : 'asc' }
         : { key, dir: defaultDirection[key] },
     )
+  }
+
+  const handleViewChange = (value: ViewKey | null) => {
+    if (!value) return
+    if (value === 'bestValue') {
+      setBestValueOnly(true)
+      setSort({ key: 'strength', dir: 'desc' })
+      return
+    }
+    if (bestValueOnly) {
+      setBestValueOnly(false)
+      setSort({ key: value, dir: defaultDirection[value] })
+      return
+    }
+    handleSort(value)
+  }
+
+  const handleTableSort = (key: SortKey) => {
+    if (bestValueOnly) {
+      setBestValueOnly(false)
+      setSort({ key, dir: defaultDirection[key] })
+      return
+    }
+    handleSort(key)
   }
 
   const { blendRatio, period, generatedAt } = rankings
@@ -76,28 +108,24 @@ function RankingsPage() {
               alignItems: { xs: 'flex-start', sm: 'center' },
             }}
           >
-            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-              <Typography variant="body2" color="text.secondary" sx={{ fontWeight: 600 }}>
-                Sort by
-              </Typography>
-              <ToggleButtonGroup
-                size="small"
-                exclusive
-                value={sort.key}
-                onChange={(_, value: SortKey | null) => value && handleSort(value)}
-              >
-                <ToggleButton value="cost">
-                  Cost {sort.key === 'cost' && (sort.dir === 'asc' ? '↑' : '↓')}
-                </ToggleButton>
-                <ToggleButton value="strength">
-                  Strength {sort.key === 'strength' && (sort.dir === 'asc' ? '↑' : '↓')}
-                </ToggleButton>
-              </ToggleButtonGroup>
-            </Stack>
+            <ToggleButtonGroup
+              size="small"
+              exclusive
+              value={bestValueOnly ? 'bestValue' : sort.key}
+              onChange={(_, value: ViewKey | null) => handleViewChange(value)}
+            >
+              <ToggleButton value="cost">
+                Cost {!bestValueOnly && sort.key === 'cost' && (sort.dir === 'asc' ? '↑' : '↓')}
+              </ToggleButton>
+              <ToggleButton value="strength">
+                Strength {!bestValueOnly && sort.key === 'strength' && (sort.dir === 'asc' ? '↑' : '↓')}
+              </ToggleButton>
+              <ToggleButton value="bestValue">Best Value</ToggleButton>
+            </ToggleButtonGroup>
             <Chip size="small" variant="outlined" label="Prices are USD per million tokens" />
           </Stack>
 
-          <RankingTable models={sorted} sort={sort} onSort={handleSort} bestId={best?.id} />
+          <RankingTable models={sorted} sort={sort} onSort={handleTableSort} valueAwards={valueAwards} />
         </Card>
 
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 2 }}>
