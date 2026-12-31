@@ -63,7 +63,7 @@ The site is served from the `webserver` host as the Docker container `llm-rankin
 
 - **Input and output $/M:** OpenRouter list prices in USD per million tokens.
 - **Blended $/M:** `(3 × input + output) / 4`, which assumes a 3:1 input-to-output token mix.
-- **Strength:** Artificial Analysis Intelligence Index, from OpenRouter, run at each model's reasoning setting (Max, Xhigh, High, or Non-reasoning). `n/a` means no score is available.
+- **Strength:** Artificial Analysis Intelligence Index, from OpenRouter, run at each model's reasoning setting (Max, Xhigh, High, or Non-reasoning). Chip color scales from red (low) to green (high). `n/a` means no score is available.
 - **ZDR / No ZDR:** whether the model has at least one zero-data-retention endpoint on OpenRouter.
 - **TEE:** the row is the trusted execution environment variant, priced separately from the base model.
 - **Best value:** the model with the highest strength per dollar overall, plus tiers at strength ≥ 45 and ≥ 50; the Best Value tab filters to these rows.

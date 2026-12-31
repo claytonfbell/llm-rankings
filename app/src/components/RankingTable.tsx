@@ -260,11 +260,20 @@ function StrengthBadge({ strength }: { strength: number | null }) {
     <Chip
       size="small"
       label={strength}
-      color={strength >= 50 ? 'secondary' : 'default'}
-      variant={strength >= 50 ? 'filled' : 'outlined'}
-      sx={{ fontWeight: 700, minWidth: 44 }}
+      variant="outlined"
+      sx={{ fontWeight: 700, minWidth: 44, ...strengthChipSx(strength) }}
     />
   )
+}
+
+function strengthChipSx(strength: number) {
+  const t = Math.min(1, Math.max(0, (strength - 20) / 40))
+  const hue = Math.round(t * 130)
+  return {
+    color: `hsl(${hue}, 85%, 72%)`,
+    borderColor: `hsla(${hue}, 70%, 55%, 0.75)`,
+    backgroundColor: `hsla(${hue}, 70%, 45%, 0.18)`,
+  }
 }
 
 function PriceCell({ label, value, highlight = false }: { label: string; value: string; highlight?: boolean }) {
