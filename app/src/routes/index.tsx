@@ -50,7 +50,7 @@ function RankingsPage() {
   const heading = headingFor(view, dir)
 
   useEffect(() => {
-    document.title = `${heading} · LLM Model Rankings`
+    document.title = `${heading} · LLM Rankings`
   }, [heading])
 
   const setSearch = (nextView: ViewKey, nextDir: 'asc' | 'desc') => {

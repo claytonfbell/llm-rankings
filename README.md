@@ -1,4 +1,4 @@
-# LLM Model Rankings
+# LLM Rankings
 
 Source: https://github.com/claytonfbell/llm-model-rankings · Live: https://llmrankings.claybell.net
 
