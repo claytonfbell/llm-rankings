@@ -8,16 +8,15 @@ import { bestValues, defaultDirection, rankings, sortModels, type SortKey, type 
 type ViewKey = SortKey | 'bestValue'
 
 interface RankingsSearch {
-  view: ViewKey
-  dir: 'asc' | 'desc'
+  view?: ViewKey
+  dir?: 'asc' | 'desc'
 }
 
 function validateSearch(search: Record<string, unknown>): RankingsSearch {
-  const view: ViewKey =
-    search.view === 'cost' || search.view === 'strength' || search.view === 'bestValue' ? search.view : 'cost'
-  const defaultDir = view === 'cost' ? 'asc' : 'desc'
-  const dir: 'asc' | 'desc' = search.dir === 'asc' || search.dir === 'desc' ? search.dir : defaultDir
-  return { view, dir }
+  const view =
+    search.view === 'cost' || search.view === 'strength' || search.view === 'bestValue' ? search.view : undefined
+  const dir = search.dir === 'asc' || search.dir === 'desc' ? search.dir : undefined
+  return { ...(view ? { view } : {}), ...(dir ? { dir } : {}) }
 }
 
 function headingFor(view: ViewKey, dir: 'asc' | 'desc'): string {
@@ -32,7 +31,9 @@ export const Route = createFileRoute('/')({
 })
 
 function RankingsPage() {
-  const { view, dir } = Route.useSearch()
+  const search = Route.useSearch()
+  const view: ViewKey = search.view ?? 'cost'
+  const dir: 'asc' | 'desc' = search.dir ?? (view === 'cost' ? 'asc' : 'desc')
   const navigate = useNavigate({ from: '/' })
 
   const bestValueOnly = view === 'bestValue'
