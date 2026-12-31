@@ -4,7 +4,7 @@ Source: https://github.com/claytonfbell/llm-rankings · Live: https://llmranking
 
 A TanStack Start SPA that shows the most-used text-output models on the OpenRouter LLM leaderboard (weekly rankings), with input, output, and blended prices, input modality icons, retention chips (ZDR and TEE), and model strength.
 
-Three views are available as tabs: **Cost** (lowest or highest blended price), **Strength** (strongest or weakest), and **Best Value**, which filters to the models with the best strength per dollar. The active view and sort direction are stored in the URL query string (`view` and `dir`), so views can be linked and survive a reload. The page heading and browser tab title follow the active view. On narrow screens the table switches to stacked cards so there is no horizontal scrolling.
+Three views are available as tabs: **Cost** (lowest or highest blended price), **Strength** (strongest or weakest), and **Best Value**, which filters to the models with the best strength per dollar. The active view and sort direction are stored in the URL query string (`view` and `dir`), so views can be linked and survive a reload. The page heading and browser tab title follow the active view. Model IDs link to their OpenRouter model pages. On narrow screens the table switches to stacked cards so there is no horizontal scrolling.
 
 ## Layout
 

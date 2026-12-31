@@ -1,6 +1,7 @@
 import {
   Box,
   Chip,
+  Link,
   Stack,
   Table,
   TableBody,
@@ -102,7 +103,7 @@ export function RankingTable({ models, sort, onSort, valueAwards = [] }: Ranking
                           </Typography>
                         </Stack>
                         <Typography variant="caption" color="text.secondary" sx={{ fontFamily: 'monospace' }}>
-                          {model.id} · {formatContext(model.contextLength)} ctx
+                          <ModelIdLink id={model.id} /> · {formatContext(model.contextLength)} ctx
                         </Typography>
                       </TableCell>
                       <TableCell>
@@ -167,7 +168,7 @@ export function RankingTable({ models, sort, onSort, valueAwards = [] }: Ranking
                         color="text.secondary"
                         sx={{ display: 'block', fontFamily: 'monospace', overflowWrap: 'anywhere' }}
                       >
-                        {model.id} · {formatContext(model.contextLength)} ctx
+                        <ModelIdLink id={model.id} /> · {formatContext(model.contextLength)} ctx
                       </Typography>
                       <Stack
                         direction="row"
@@ -203,6 +204,20 @@ export function RankingTable({ models, sort, onSort, valueAwards = [] }: Ranking
         </>
       )}
     </>
+  )
+}
+
+function ModelIdLink({ id }: { id: string }) {
+  return (
+    <Link
+      href={`https://openrouter.ai/${id}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      underline="hover"
+      sx={{ color: 'inherit', '&:hover': { color: 'primary.main' } }}
+    >
+      {id}
+    </Link>
   )
 }
 
